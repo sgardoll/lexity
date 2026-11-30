@@ -2,18 +2,13 @@ import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
-import 'dart:math';
-import 'dart:ui';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_blurhash/flutter_blurhash.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:octo_image/octo_image.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +29,7 @@ class FrontWidget extends StatefulWidget {
     required this.updateState,
     required this.doc,
     String? blurhash,
-  }) : this.blurhash = blurhash ?? 'UEK]}p\$P0KNd3sJ8vzof01xG?Hs,DgoeyEWB';
+  }) : blurhash = blurhash ?? 'UEK]}p\$P0KNd3sJ8vzof01xG?Hs,DgoeyEWB';
 
   /// The term of the day
   final String? term;
@@ -105,7 +100,7 @@ class _FrontWidgetState extends State<FrontWidget>
             .forward(from: 0.0);
       }
       // Has audio & app state soundOn=true
-      if (widget!.doc!.hasTermSpoken() && FFAppState().isSoundOn) {
+      if (widget.doc!.hasTermSpoken() && FFAppState().isSoundOn) {
         logFirebaseEvent('Front_wait__delay');
         await Future.delayed(
           Duration(
@@ -125,7 +120,7 @@ class _FrontWidgetState extends State<FrontWidget>
         }
         _model.soundPlayer!.setVolume(1.0);
         await _model.soundPlayer!
-            .setUrl(widget!.doc!.termSpoken)
+            .setUrl(widget.doc!.termSpoken)
             .then((_) => _model.soundPlayer!.play());
 
         logFirebaseEvent('Front_execute_custom_code');
@@ -229,14 +224,6 @@ class _FrontWidgetState extends State<FrontWidget>
             duration: 1200.0.ms,
             begin: Offset(0.8, 0.8),
             end: Offset(1.0, 1.0),
-          ),
-          TintEffect(
-            curve: Curves.easeInOut,
-            delay: 0.0.ms,
-            duration: 1200.0.ms,
-            color: FlutterFlowTheme.of(context).primaryText,
-            begin: 0.5,
-            end: 1.0,
           ),
         ],
       ),
@@ -419,7 +406,7 @@ class _FrontWidgetState extends State<FrontWidget>
           height: MediaQuery.sizeOf(context).height * 1.0,
           decoration: BoxDecoration(
             color: colorFromCssString(
-              widget!.mainTextColour!,
+              widget.mainTextColour!,
               defaultColor: FlutterFlowTheme.of(context).accent1,
             ),
             border: Border.all(
@@ -474,7 +461,7 @@ class _FrontWidgetState extends State<FrontWidget>
                         BoxShadow(
                           blurRadius: 8.0,
                           color: colorFromCssString(
-                            widget!.mainTextColour!,
+                            widget.mainTextColour!,
                             defaultColor: Color(0x31000000),
                           ),
                           offset: Offset(
@@ -487,12 +474,12 @@ class _FrontWidgetState extends State<FrontWidget>
                       gradient: LinearGradient(
                         colors: [
                           colorFromCssString(
-                            widget!.originTextColour!,
+                            widget.originTextColour!,
                             defaultColor:
                                 FlutterFlowTheme.of(context).alternate,
                           ),
                           colorFromCssString(
-                            widget!.mainTextColour!,
+                            widget.mainTextColour!,
                             defaultColor: Color(0x31000000),
                           )
                         ],
@@ -511,13 +498,13 @@ class _FrontWidgetState extends State<FrontWidget>
                       padding:
                           EdgeInsetsDirectional.fromSTEB(24.0, 36.0, 24.0, 0.0),
                       child: AutoSizeText(
-                        widget!.term!,
+                        widget.term!,
                         maxLines: 1,
                         style:
                             FlutterFlowTheme.of(context).headlineLarge.override(
                                   fontFamily: 'Gendy',
                                   color: colorFromCssString(
-                                    widget!.vibrantColour!,
+                                    widget.vibrantColour!,
                                     defaultColor:
                                         FlutterFlowTheme.of(context).accent1,
                                   ),
@@ -554,7 +541,7 @@ class _FrontWidgetState extends State<FrontWidget>
                         child: OctoImage(
                           placeholderBuilder: (_) {
                             final blurHash = valueOrDefault<String>(
-                              widget!.doc?.blurhash,
+                              widget.doc?.blurhash,
                               'U7KnrG.79Fj[k?%3%fof00Rjt7j[_4IUIUWB',
                             );
 
@@ -570,7 +557,7 @@ class _FrontWidgetState extends State<FrontWidget>
                           },
                           image: CachedNetworkImageProvider(
                             getCORSProxyUrl(
-                              widget!.parameter6!,
+                              widget.parameter6!,
                             ),
                           ),
                           width: MediaQuery.sizeOf(context).width * 1.0,
@@ -607,13 +594,13 @@ class _FrontWidgetState extends State<FrontWidget>
                           EdgeInsetsDirectional.fromSTEB(24.0, 39.0, 24.0, 0.0),
                       child: SelectionArea(
                               child: AutoSizeText(
-                        widget!.term!,
+                        widget.term!,
                         maxLines: 1,
                         style:
                             FlutterFlowTheme.of(context).headlineLarge.override(
                           fontFamily: 'Gendy',
                           color: colorFromCssString(
-                            widget!.vibrantColour!,
+                            widget.vibrantColour!,
                             defaultColor:
                                 FlutterFlowTheme.of(context).alternate,
                           ),
@@ -622,7 +609,7 @@ class _FrontWidgetState extends State<FrontWidget>
                           shadows: [
                             Shadow(
                               color: colorFromCssString(
-                                widget!.originTextColour!,
+                                widget.originTextColour!,
                                 defaultColor:
                                     FlutterFlowTheme.of(context).primaryText,
                               ),
@@ -631,7 +618,7 @@ class _FrontWidgetState extends State<FrontWidget>
                             ),
                             Shadow(
                               color: colorFromCssString(
-                                widget!.originTextColour!,
+                                widget.originTextColour!,
                                 defaultColor:
                                     FlutterFlowTheme.of(context).primaryText,
                               ),
@@ -656,7 +643,7 @@ class _FrontWidgetState extends State<FrontWidget>
                       colors: [
                         Colors.transparent,
                         colorFromCssString(
-                          widget!.mainTextColour!,
+                          widget.mainTextColour!,
                           defaultColor:
                               FlutterFlowTheme.of(context).primaryText,
                         )
@@ -681,13 +668,13 @@ class _FrontWidgetState extends State<FrontWidget>
                         Flexible(
                           flex: 1,
                           child: AutoSizeText(
-                            widget!.parameter7!,
+                            widget.parameter7!,
                             style: FlutterFlowTheme.of(context)
                                 .labelMedium
                                 .override(
                               fontFamily: 'BlauerNue',
                               color: colorFromCssString(
-                                widget!.vibrantColour!,
+                                widget.vibrantColour!,
                                 defaultColor:
                                     FlutterFlowTheme.of(context).alternate,
                               ),
@@ -697,7 +684,7 @@ class _FrontWidgetState extends State<FrontWidget>
                               shadows: [
                                 Shadow(
                                   color: colorFromCssString(
-                                    widget!.originTextColour!,
+                                    widget.originTextColour!,
                                     defaultColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                   ),
@@ -706,7 +693,7 @@ class _FrontWidgetState extends State<FrontWidget>
                                 ),
                                 Shadow(
                                   color: colorFromCssString(
-                                    widget!.originTextColour!,
+                                    widget.originTextColour!,
                                     defaultColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                   ),
@@ -723,14 +710,14 @@ class _FrontWidgetState extends State<FrontWidget>
                             alignment: AlignmentDirectional(-1.0, 0.0),
                             children: [
                               AutoSizeText(
-                                widget!.parameter10!,
+                                widget.parameter10!,
                                 maxLines: 8,
                                 style: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
                                       fontFamily: 'BlauerNue',
                                       color: colorFromCssString(
-                                        widget!.vibrantColour!,
+                                        widget.vibrantColour!,
                                         defaultColor:
                                             FlutterFlowTheme.of(context)
                                                 .alternate,
@@ -741,7 +728,7 @@ class _FrontWidgetState extends State<FrontWidget>
                                       shadows: [
                                         Shadow(
                                           color: colorFromCssString(
-                                            widget!.originTextColour!,
+                                            widget.originTextColour!,
                                             defaultColor:
                                                 FlutterFlowTheme.of(context)
                                                     .primaryText,
@@ -760,7 +747,7 @@ class _FrontWidgetState extends State<FrontWidget>
                           flex: 1,
                           child: AutoSizeText(
                             valueOrDefault<String>(
-                              '(${widget!.parameter11})',
+                              '(${widget.parameter11})',
                               '(ENGLISH)',
                             ),
                             style: FlutterFlowTheme.of(context)
@@ -768,7 +755,7 @@ class _FrontWidgetState extends State<FrontWidget>
                                 .override(
                               fontFamily: 'BlauerNue',
                               color: colorFromCssString(
-                                widget!.vibrantColour!,
+                                widget.vibrantColour!,
                                 defaultColor:
                                     FlutterFlowTheme.of(context).alternate,
                               ),
@@ -778,7 +765,7 @@ class _FrontWidgetState extends State<FrontWidget>
                               shadows: [
                                 Shadow(
                                   color: colorFromCssString(
-                                    widget!.originTextColour!,
+                                    widget.originTextColour!,
                                     defaultColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                   ),

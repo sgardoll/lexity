@@ -1,14 +1,14 @@
 name: lexity
 description: >
-  Discover one extraordinary, rare, or untranslatable word from around the
-  world every single day. Each daily card pairs an unforgettable concept with
-  custom retro-futuristic art and synchronized audio that lights up your
-  screen as the word is spoken aloud. Standard word of the day apps hand you
-  a plain text definition on a white screen and expect you to remember it. We
-  built a daily audio-visual ritual designed for writers, creatives, and the
-  endlessly curious. Instead of reading dry definitions, you see the mood of
-  the concept, hear its natural pronunciation, and explore the history behind
-  it.
+  Discover one extraordinary, rare, or untranslatable word from around the 
+  world every single day. Each daily card pairs an unforgettable concept with 
+  custom retro-futuristic art and synchronized audio that lights up your 
+  screen as the word is spoken aloud. Standard word of the day apps hand you 
+  a plain text definition on a white screen and expect you to remember it. We 
+  built a daily audio-visual ritual designed for writers, creatives, and the 
+  endlessly curious. Instead of reading dry definitions, you see the mood of 
+  the concept, hear its natural pronunciation, and explore the history behind 
+  it. 
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `pub publish`. This is preferred for private packages.
@@ -24,7 +24,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 2.12.3+74
+version: 2.14.0+77
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -68,6 +68,7 @@ dependencies:
   firebase_performance: 0.11.7
   firebase_performance_platform_interface: 0.2.0+7
   firebase_performance_web: 0.1.8+13
+  flip_card: 0.7.0
   flutter_animate: 4.5.2
   flutter_blurhash: 0.9.1
   flutter_cache_manager: 3.4.1
@@ -138,6 +139,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.0
 
+  crypto: any
 dependency_overrides:
   font_awesome_flutter: 11.0.0
   http: 1.6.0

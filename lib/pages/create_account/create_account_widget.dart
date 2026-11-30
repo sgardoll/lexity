@@ -1,20 +1,11 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-
-import 'dart:ui';
-
 import '/index.dart';
-
-import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-
 import 'create_account_model.dart';
 export 'create_account_model.dart';
 
@@ -42,12 +33,33 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
     super.initState();
     _model = createModel(context, () => CreateAccountModel());
 
-    logFirebaseEvent(
-      'screen_view',
-      parameters: {'screen_name': 'CreateAccount'},
-    );
+    logFirebaseEvent('screen_view',
+        parameters: {'screen_name': 'CreateAccount'});
     _model.emailTextController ??= TextEditingController();
     _model.textFieldFocusNode1 ??= FocusNode();
+    _model.textFieldFocusNode1!.addListener(
+      () async {
+        logFirebaseEvent('CREATE_ACCOUNT_TextField_e1p2fa09_ON_FOC');
+        logFirebaseEvent('TextField_firestore_query');
+        _model.queryUser = await queryUsersRecordCount(
+          queryBuilder: (usersRecord) => usersRecord.where(
+            'email',
+            isEqualTo: _model.emailTextController.text,
+          ),
+        );
+        if (_model.queryUser! >= 1) {
+          logFirebaseEvent('TextField_update_page_state');
+          _model.isCurrentUser = true;
+          safeSetState(() {});
+        } else {
+          logFirebaseEvent('TextField_update_page_state');
+          _model.isCurrentUser = false;
+          safeSetState(() {});
+        }
+
+        safeSetState(() {});
+      },
+    );
     _model.passwordTextController ??= TextEditingController();
     _model.textFieldFocusNode2 ??= FocusNode();
 
@@ -84,7 +96,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                 colors: [
                   Color(0xFF1A1F24),
                   Color(0xFF2B2E3B),
-                  Color(0xFF1F1F2B),
+                  Color(0xFF1F1F2B)
                 ],
                 stops: [0.0, 0.5, 1.0],
                 begin: AlignmentDirectional(0.0, 1.0),
@@ -100,12 +112,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Padding(
-                      padding: EdgeInsetsDirectional.fromSTEB(
-                        12.0,
-                        0.0,
-                        12.0,
-                        0.0,
-                      ),
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(12.0, 0.0, 12.0, 0.0),
                       child: Image.asset(
                         'assets/images/5c-transbg.png',
                         width: 120.0,
@@ -127,11 +135,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                         ),
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0,
-                            24.0,
-                            24.0,
-                            24.0,
-                          ),
+                              24.0, 24.0, 24.0, 24.0),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -187,7 +191,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                   fillColor: FlutterFlowTheme.of(context)
                                       .primaryBackground,
                                 ),
-                                style: FlutterFlowTheme.of(context).bodyLarge
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyLarge
                                     .override(
                                       fontFamily: 'BlauerNue',
                                       letterSpacing: 0.0,
@@ -250,15 +255,17 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       .primaryBackground,
                                   suffixIcon: InkWell(
                                     onTap: () async {
-                                      safeSetState(
-                                        () => _model.passwordVisibility1 =
-                                            !_model.passwordVisibility1,
+                                      await ffTogglePasswordVisibility(
+                                        _model.textFieldFocusNode2,
+                                        _model.passwordTextController,
+                                        () => safeSetState(() =>
+                                            _model.passwordVisibility1 =
+                                                !_model.passwordVisibility1),
                                       );
                                     },
-                                    focusNode:
-                                        _model
-                                            .textFieldPasswordVisibilityFocusNode2
-                                          ..skipTraversal = !(false),
+                                    focusNode: _model
+                                        .textFieldPasswordVisibilityFocusNode2
+                                      ..skipTraversal = !(false),
                                     child: Icon(
                                       _model.passwordVisibility1
                                           ? Icons.visibility_outlined
@@ -269,7 +276,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     ),
                                   ),
                                 ),
-                                style: FlutterFlowTheme.of(context).bodyLarge
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyLarge
                                     .override(
                                       fontFamily: 'BlauerNue',
                                       letterSpacing: 0.0,
@@ -334,15 +342,17 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         .primaryBackground,
                                     suffixIcon: InkWell(
                                       onTap: () async {
-                                        safeSetState(
-                                          () => _model.passwordVisibility2 =
-                                              !_model.passwordVisibility2,
+                                        await ffTogglePasswordVisibility(
+                                          _model.textFieldFocusNode3,
+                                          _model.confirmPasswordTextController,
+                                          () => safeSetState(() =>
+                                              _model.passwordVisibility2 =
+                                                  !_model.passwordVisibility2),
                                         );
                                       },
-                                      focusNode:
-                                          _model
-                                              .textFieldPasswordVisibilityFocusNode3
-                                            ..skipTraversal = !(false),
+                                      focusNode: _model
+                                          .textFieldPasswordVisibilityFocusNode3
+                                        ..skipTraversal = !(false),
                                       child: Icon(
                                         _model.passwordVisibility2
                                             ? Icons.visibility_outlined
@@ -353,7 +363,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       ),
                                     ),
                                   ),
-                                  style: FlutterFlowTheme.of(context).bodyLarge
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyLarge
                                       .override(
                                         fontFamily: 'BlauerNue',
                                         letterSpacing: 0.0,
@@ -369,49 +380,23 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     return FFButtonWidget(
                                       onPressed: () async {
                                         logFirebaseEvent(
-                                          'CREATE_ACCOUNT_PAGE_LOGIN_BTN_ON_TAP',
-                                        );
+                                            'CREATE_ACCOUNT_PAGE_LOGIN_BTN_ON_TAP');
                                         logFirebaseEvent('Button_auth');
                                         GoRouter.of(context).prepareAuthEvent();
 
-                                        final user = await authManager
-                                            .signInWithEmail(
-                                              context,
-                                              _model.emailTextController.text,
-                                              _model
-                                                  .passwordTextController
-                                                  .text,
-                                              onAuthError: (e) {
-                                                // The account no longer exists
-                                                // (deleted, or a typo'd email) —
-                                                // offer to create it instead.
-                                                if (e.code !=
-                                                    'user-not-found') {
-                                                  return false;
-                                                }
-                                                _model.isCurrentUser = false;
-                                                safeSetState(() {});
-                                                ScaffoldMessenger.of(context)
-                                                    .hideCurrentSnackBar();
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                      SnackBar(
-                                                        content: Text(
-                                                          'No account found for this email — create one below.',
-                                                        ),
-                                                      ),
-                                                    );
-                                                return true;
-                                              },
-                                            );
+                                        final user =
+                                            await authManager.signInWithEmail(
+                                          context,
+                                          _model.emailTextController.text,
+                                          _model.passwordTextController.text,
+                                        );
                                         if (user == null) {
                                           return;
                                         }
 
                                         context.goNamedAuth(
-                                          StartWidget.routeName,
-                                          context.mounted,
-                                        );
+                                            StartWidget.routeName,
+                                            context.mounted);
                                       },
                                       text: valueOrDefault<String>(
                                         _model.isCurrentUser
@@ -422,101 +407,64 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       options: FFButtonOptions(
                                         width:
                                             MediaQuery.sizeOf(context).width *
-                                            1.0,
+                                                1.0,
                                         height: 56.0,
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0,
-                                          0.0,
-                                          0.0,
-                                          0.0,
-                                        ),
+                                            0.0, 0.0, 0.0, 0.0),
                                         iconPadding:
                                             EdgeInsetsDirectional.fromSTEB(
-                                              0.0,
-                                              0.0,
-                                              0.0,
-                                              0.0,
-                                            ),
+                                                0.0, 0.0, 0.0, 0.0),
                                         color: FlutterFlowTheme.of(context)
                                             .primary,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
                                               fontFamily: 'BlauerNue',
-                                              color: FlutterFlowTheme.of(
-                                                context,
-                                              ).info,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .info,
                                               letterSpacing: 0.0,
                                             ),
                                         elevation: 2.0,
-                                        borderRadius: BorderRadius.circular(
-                                          28.0,
-                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(28.0),
                                       ),
                                     );
                                   } else {
                                     return FFButtonWidget(
                                       onPressed: () async {
                                         logFirebaseEvent(
-                                          'CREATE_ACCOUNT_PAGE_LOGIN_BTN_ON_TAP',
-                                        );
+                                            'CREATE_ACCOUNT_PAGE_LOGIN_BTN_ON_TAP');
                                         logFirebaseEvent('Button_auth');
                                         GoRouter.of(context).prepareAuthEvent();
                                         if (_model
-                                                .passwordTextController
-                                                .text !=
-                                            _model
-                                                .confirmPasswordTextController
+                                                .passwordTextController.text !=
+                                            _model.confirmPasswordTextController
                                                 .text) {
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Passwords don\'t match!',
-                                                  ),
-                                                ),
-                                              );
+                                            SnackBar(
+                                              content: Text(
+                                                'Passwords don\'t match!',
+                                              ),
+                                            ),
+                                          );
                                           return;
                                         }
 
                                         final user = await authManager
                                             .createAccountWithEmail(
-                                              context,
-                                              _model.emailTextController.text,
-                                              _model
-                                                  .passwordTextController
-                                                  .text,
-                                              onAuthError: (e) {
-                                                // The account exists after all
-                                                // (the email lookup missed it) —
-                                                // switch to Login.
-                                                if (e.code !=
-                                                    'email-already-in-use') {
-                                                  return false;
-                                                }
-                                                _model.isCurrentUser = true;
-                                                safeSetState(() {});
-                                                ScaffoldMessenger.of(context)
-                                                    .hideCurrentSnackBar();
-                                                ScaffoldMessenger.of(context)
-                                                    .showSnackBar(
-                                                      SnackBar(
-                                                        content: Text(
-                                                          'That email already has an account — log in instead.',
-                                                        ),
-                                                      ),
-                                                    );
-                                                return true;
-                                              },
-                                            );
+                                          context,
+                                          _model.emailTextController.text,
+                                          _model.passwordTextController.text,
+                                        );
                                         if (user == null) {
                                           return;
                                         }
 
                                         context.goNamedAuth(
-                                          StartWidget.routeName,
-                                          context.mounted,
-                                        );
+                                            StartWidget.routeName,
+                                            context.mounted);
                                       },
                                       text: valueOrDefault<String>(
                                         _model.isCurrentUser
@@ -527,36 +475,27 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                       options: FFButtonOptions(
                                         width:
                                             MediaQuery.sizeOf(context).width *
-                                            1.0,
+                                                1.0,
                                         height: 56.0,
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0,
-                                          0.0,
-                                          0.0,
-                                          0.0,
-                                        ),
+                                            0.0, 0.0, 0.0, 0.0),
                                         iconPadding:
                                             EdgeInsetsDirectional.fromSTEB(
-                                              0.0,
-                                              0.0,
-                                              0.0,
-                                              0.0,
-                                            ),
+                                                0.0, 0.0, 0.0, 0.0),
                                         color: FlutterFlowTheme.of(context)
                                             .primary,
                                         textStyle: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
                                               fontFamily: 'BlauerNue',
-                                              color: FlutterFlowTheme.of(
-                                                context,
-                                              ).info,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .info,
                                               letterSpacing: 0.0,
                                             ),
                                         elevation: 2.0,
-                                        borderRadius: BorderRadius.circular(
-                                          28.0,
-                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(28.0),
                                       ),
                                     );
                                   }
@@ -609,8 +548,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                     FFButtonWidget(
                                       onPressed: () async {
                                         logFirebaseEvent(
-                                          'CREATE_ACCOUNT_SIGN_IN_WITH_GOOGLE_BTN_O',
-                                        );
+                                            'CREATE_ACCOUNT_SIGN_IN_WITH_GOOGLE_BTN_O');
                                         logFirebaseEvent('Button_auth');
                                         GoRouter.of(context).prepareAuthEvent();
                                         final user = await authManager
@@ -620,36 +558,25 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         }
 
                                         context.goNamedAuth(
-                                          StartWidget.routeName,
-                                          context.mounted,
-                                        );
+                                            StartWidget.routeName,
+                                            context.mounted);
                                       },
                                       text: 'Sign in with Google',
                                       icon: FaIcon(
-                                        FaIconData(
-                                          const IconData(
+                                        FaIconData(const IconData(
                                             /* google */ 0xf1a0,
                                             fontFamily: 'FontAwesomeBrands',
-                                            fontPackage: 'font_awesome_flutter',
-                                          ),
-                                        ),
+                                            fontPackage:
+                                                'font_awesome_flutter')),
                                         size: 15.0,
                                       ),
                                       options: FFButtonOptions(
                                         height: 56.0,
                                         padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0,
-                                          0.0,
-                                          16.0,
-                                          0.0,
-                                        ),
+                                            0.0, 0.0, 16.0, 0.0),
                                         iconPadding:
                                             EdgeInsetsDirectional.fromSTEB(
-                                              16.0,
-                                              0.0,
-                                              8.0,
-                                              0.0,
-                                            ),
+                                                16.0, 0.0, 8.0, 0.0),
                                         iconColor: FlutterFlowTheme.of(context)
                                             .primaryText,
                                         color: FlutterFlowTheme.of(context)
@@ -658,9 +585,9 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                             .titleSmall
                                             .override(
                                               fontFamily: 'BlauerNue',
-                                              color: FlutterFlowTheme.of(
-                                                context,
-                                              ).primaryText,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryText,
                                               letterSpacing: 0.0,
                                             ),
                                         elevation: 0.0,
@@ -669,9 +596,8 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               .alternate,
                                           width: 1.0,
                                         ),
-                                        borderRadius: BorderRadius.circular(
-                                          28.0,
-                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(28.0),
                                       ),
                                     ),
                                     isAndroid
@@ -679,8 +605,7 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                         : FFButtonWidget(
                                             onPressed: () async {
                                               logFirebaseEvent(
-                                                'CREATE_ACCOUNT_SIGN_IN_WITH_APPLE_BTN_ON',
-                                              );
+                                                  'CREATE_ACCOUNT_SIGN_IN_WITH_APPLE_BTN_ON');
                                               logFirebaseEvent('Button_auth');
                                               GoRouter.of(context)
                                                   .prepareAuthEvent();
@@ -691,60 +616,49 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                                               }
 
                                               context.goNamedAuth(
-                                                StartWidget.routeName,
-                                                context.mounted,
-                                              );
+                                                  StartWidget.routeName,
+                                                  context.mounted);
                                             },
                                             text: 'Sign in with Apple',
                                             icon: FaIcon(
-                                              FaIconData(
-                                                const IconData(
+                                              FaIconData(const IconData(
                                                   /* apple */ 0xf179,
                                                   fontFamily:
                                                       'FontAwesomeBrands',
                                                   fontPackage:
-                                                      'font_awesome_flutter',
-                                                ),
-                                              ),
+                                                      'font_awesome_flutter')),
                                               size: 15.0,
                                             ),
                                             options: FFButtonOptions(
                                               height: 56.0,
-                                              padding:
-                                                  EdgeInsetsDirectional.fromSTEB(
-                                                    0.0,
-                                                    0.0,
-                                                    16.0,
-                                                    0.0,
-                                                  ),
-                                              iconPadding:
-                                                  EdgeInsetsDirectional.fromSTEB(
-                                                    16.0,
-                                                    0.0,
-                                                    8.0,
-                                                    0.0,
-                                                  ),
-                                              iconColor: FlutterFlowTheme.of(
-                                                context,
-                                              ).primaryText,
-                                              color: FlutterFlowTheme.of(
-                                                context,
-                                              ).secondaryBackground,
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      0.0, 0.0, 16.0, 0.0),
+                                              iconPadding: EdgeInsetsDirectional
+                                                  .fromSTEB(
+                                                      16.0, 0.0, 8.0, 0.0),
+                                              iconColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryText,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryBackground,
                                               textStyle:
-                                                  FlutterFlowTheme.of(
-                                                    context,
-                                                  ).titleSmall.override(
-                                                    fontFamily: 'BlauerNue',
-                                                    color: FlutterFlowTheme.of(
-                                                      context,
-                                                    ).primaryText,
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .override(
+                                                        fontFamily: 'BlauerNue',
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primaryText,
+                                                        letterSpacing: 0.0,
+                                                      ),
                                               elevation: 0.0,
                                               borderSide: BorderSide(
-                                                color: FlutterFlowTheme.of(
-                                                  context,
-                                                ).alternate,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .alternate,
                                                 width: 1.0,
                                               ),
                                               borderRadius:
@@ -767,17 +681,13 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                       child: Container(
                         width: MediaQuery.sizeOf(context).width * 1.0,
                         decoration: BoxDecoration(
-                          color: FlutterFlowTheme.of(context)
-                              .secondaryBackground,
+                          color:
+                              FlutterFlowTheme.of(context).secondaryBackground,
                           borderRadius: BorderRadius.circular(16.0),
                         ),
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
-                            24.0,
-                            24.0,
-                            24.0,
-                            24.0,
-                          ),
+                              24.0, 24.0, 24.0, 24.0),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -868,20 +778,16 @@ class _CreateAccountWidgetState extends State<CreateAccountWidget> {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsetsDirectional.fromSTEB(
-                        0.0,
-                        0.0,
-                        0.0,
-                        40.0,
-                      ),
+                      padding:
+                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 40.0),
                       child: Text(
                         'By creating an account, you agree to our Terms of Service and Privacy Policy',
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).bodySmall.override(
-                          fontFamily: 'BlauerNue',
-                          color: FlutterFlowTheme.of(context).secondaryText,
-                          letterSpacing: 0.0,
-                        ),
+                              fontFamily: 'BlauerNue',
+                              color: FlutterFlowTheme.of(context).secondaryText,
+                              letterSpacing: 0.0,
+                            ),
                       ),
                     ),
                   ].divide(SizedBox(height: 24.0)),

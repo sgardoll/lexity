@@ -1,26 +1,12 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import '/index.dart';
 import 'create_account_widget.dart' show CreateAccountWidget;
-import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 
 class CreateAccountModel extends FlutterFlowModel<CreateAccountWidget> {
   ///  Local state fields for this page.
 
-  // Whether the form asks the user to log in (true) or create an account
-  // (false). Defaults to create — the page's primary purpose; an existing
-  // account is detected by the sign-in error codes and flips this on.
-  bool isCurrentUser = false;
+  bool isCurrentUser = true;
 
   ///  State fields for stateful widgets in this page.
 
