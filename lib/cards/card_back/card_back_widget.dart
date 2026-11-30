@@ -6,13 +6,13 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'dart:async';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'card_back_model.dart';
 export 'card_back_model.dart';
 
@@ -976,60 +976,58 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Builder(
-                                            builder: (context) =>
-                                                FlutterFlowIconButton(
-                                              borderRadius: 20.0,
-                                              borderWidth: 1.0,
-                                              icon: Icon(
-                                                Icons.share,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                size: 24.0,
-                                              ),
-                                              onPressed: () async {
-                                                logFirebaseEvent(
-                                                    'CARD_BACK_COMP_share_ICN_ON_TAP');
-                                                logFirebaseEvent(
-                                                    'IconButton_backend_call');
-                                                unawaited(
-                                                  () async {
-                                                    await widget.doc!.reference
-                                                        .update({
-                                                      ...mapToFirestore(
-                                                        {
-                                                          'sharedBy': FieldValue
-                                                              .arrayUnion([
-                                                            currentUserReference
-                                                          ]),
-                                                        },
-                                                      ),
-                                                    });
-                                                  }(),
-                                                );
-                                                logFirebaseEvent(
-                                                    'IconButton_google_analytics_event');
-                                                logFirebaseEvent(
-                                                  'shareLink',
-                                                  parameters: {
-                                                    'docRef': widget
-                                                        .doc?.reference.id,
-                                                  },
-                                                );
-                                                logFirebaseEvent(
-                                                    'IconButton_share');
-                                                await Share.share(
-                                                  valueOrDefault<String>(
-                                                    'https://lexity.connectio.com.au/start?id=${widget.doc?.reference.id}',
-                                                    'https://lexity.connectio.com.au/start',
-                                                  ),
-                                                  sharePositionOrigin:
-                                                      getWidgetBoundingBox(
-                                                          context),
-                                                );
-                                              },
+                                          FlutterFlowIconButton(
+                                            borderRadius: 20.0,
+                                            borderWidth: 1.0,
+                                            icon: Icon(
+                                              Icons.share,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryText,
+                                              size: 24.0,
                                             ),
+                                            onPressed: () async {
+                                              logFirebaseEvent(
+                                                  'CARD_BACK_COMP_share_ICN_ON_TAP');
+                                              logFirebaseEvent(
+                                                  'IconButton_backend_call');
+                                              unawaited(
+                                                () async {
+                                                  await widget.doc!.reference
+                                                      .update({
+                                                    ...mapToFirestore(
+                                                      {
+                                                        'sharedBy': FieldValue
+                                                            .arrayUnion([
+                                                          currentUserReference
+                                                        ]),
+                                                      },
+                                                    ),
+                                                  });
+                                                }(),
+                                              );
+                                              logFirebaseEvent(
+                                                  'IconButton_google_analytics_event');
+                                              logFirebaseEvent(
+                                                'shareLink',
+                                                parameters: {
+                                                  'docRef':
+                                                      widget.doc?.reference.id,
+                                                },
+                                              );
+                                              logFirebaseEvent(
+                                                  'IconButton_custom_action');
+                                              await actions.shareWordCard(
+                                                context,
+                                                widget.doc?.reference.id,
+                                                widget.doc?.term,
+                                                widget.doc?.partOfSpeech,
+                                                widget.doc?.pronunciation,
+                                                widget.doc?.definition,
+                                                widget.doc?.imageUrl,
+                                                widget.doc?.colours,
+                                              );
+                                            },
                                           ),
                                         ],
                                       ),
