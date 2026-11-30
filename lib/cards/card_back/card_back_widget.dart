@@ -793,8 +793,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                     padding:
                                                                         EdgeInsets.all(
                                                                             12.0),
-                                                                    child: SelectionArea(
-                                                                        child: Text(
+                                                                    child: Text(
                                                                       valueOrDefault<
                                                                           String>(
                                                                         widget
@@ -820,7 +819,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                             lineHeight:
                                                                                 0.0,
                                                                           ),
-                                                                    )),
+                                                                    ),
                                                                   ),
                                                                 ],
                                                               ),

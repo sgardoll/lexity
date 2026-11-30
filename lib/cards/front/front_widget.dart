@@ -592,8 +592,7 @@ class _FrontWidgetState extends State<FrontWidget>
                     child: Padding(
                       padding:
                           EdgeInsetsDirectional.fromSTEB(24.0, 39.0, 24.0, 0.0),
-                      child: SelectionArea(
-                              child: AutoSizeText(
+                      child: AutoSizeText(
                         widget.term!,
                         maxLines: 1,
                         style:
@@ -627,7 +626,7 @@ class _FrontWidgetState extends State<FrontWidget>
                             )
                           ],
                         ),
-                      ))
+                      )
                           .animateOnPageLoad(
                               animationsMap['textOnPageLoadAnimation']!)
                           .animateOnActionTrigger(

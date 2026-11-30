@@ -120,24 +120,44 @@ class OnboardingTapWalkthroughModel
       logFirebaseEvent('finishOnboarding_navigate_back');
       context.pop();
     } else {
-      logFirebaseEvent('finishOnboarding_auth');
-      GoRouter.of(context).prepareAuthEvent();
-      final user = await authManager.signInAnonymously(context);
-      if (user == null) {
-        return;
-      }
-      logFirebaseEvent('finishOnboarding_navigate_to');
+      logFirebaseEvent('finishOnboarding_action_block');
+      await signInGuest(context);
+      if (loggedIn) {
+        logFirebaseEvent('finishOnboarding_navigate_to');
 
-      context.goNamedAuth(
-        StartWidget.routeName,
-        context.mounted,
-        extra: <String, dynamic>{
-          '__transition_info__': TransitionInfo(
-            hasTransition: true,
-            transitionType: PageTransitionType.fade,
+        context.goNamed(
+          StartWidget.routeName,
+          extra: <String, dynamic>{
+            '__transition_info__': TransitionInfo(
+              hasTransition: true,
+              transitionType: PageTransitionType.fade,
+            ),
+          },
+        );
+      } else {
+        logFirebaseEvent('finishOnboarding_update_component_state');
+        finishing = false;
+        updatePage(() {});
+        logFirebaseEvent('finishOnboarding_show_snack_bar');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Could not start a guest session. Check your connection and try again.',
+              style: TextStyle(),
+            ),
+            duration: Duration(milliseconds: 4000),
           ),
-        },
-      );
+        );
+      }
+    }
+  }
+
+  Future signInGuest(BuildContext context) async {
+    logFirebaseEvent('signInGuest_auth');
+    GoRouter.of(context).prepareAuthEvent();
+    final user = await authManager.signInAnonymously(context);
+    if (user == null) {
+      return;
     }
   }
 }
