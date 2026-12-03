@@ -48,6 +48,22 @@ abstract class FlutterFlowTheme {
   late Color imageryMuted;
   late Color imageryOverlay;
   late Color imageryClear;
+  late Color onboardingObsidian;
+  late Color onboardingVignetteTop;
+  late Color onboardingVignetteMid;
+  late Color onboardingVignetteBottom;
+  late Color onboardingGlass;
+  late Color onboardingGlassDark;
+  late Color onboardingGlassBorder;
+  late Color onboardingAmber;
+  late Color onboardingAmberGlow;
+  late Color onboardingMintGlow;
+  late Color onboardingMintSoft;
+  late Color onboardingCardParchment;
+  late Color onboardingCardChip;
+  late Color onboardingInk;
+  late Color onboardingInkMuted;
+  late Color onboardingShadow;
 
   FFDesignTokens get designToken => FFDesignTokens(this);
 
@@ -125,6 +141,21 @@ abstract class FlutterFlowTheme {
   String get bodySmallFamily => typography.bodySmallFamily;
   bool get bodySmallIsCustom => typography.bodySmallIsCustom;
   TextStyle get bodySmall => typography.bodySmall;
+  String get onboardingWordHeroFamily => typography.onboardingWordHeroFamily;
+  bool get onboardingWordHeroIsCustom => typography.onboardingWordHeroIsCustom;
+  TextStyle get onboardingWordHero => typography.onboardingWordHero;
+  String get onboardingWordMiniFamily => typography.onboardingWordMiniFamily;
+  bool get onboardingWordMiniIsCustom => typography.onboardingWordMiniIsCustom;
+  TextStyle get onboardingWordMini => typography.onboardingWordMini;
+  String get onboardingEyebrowFamily => typography.onboardingEyebrowFamily;
+  bool get onboardingEyebrowIsCustom => typography.onboardingEyebrowIsCustom;
+  TextStyle get onboardingEyebrow => typography.onboardingEyebrow;
+  String get onboardingQuoteFamily => typography.onboardingQuoteFamily;
+  bool get onboardingQuoteIsCustom => typography.onboardingQuoteIsCustom;
+  TextStyle get onboardingQuote => typography.onboardingQuote;
+  String get onboardingMicroFamily => typography.onboardingMicroFamily;
+  bool get onboardingMicroIsCustom => typography.onboardingMicroIsCustom;
+  TextStyle get onboardingMicro => typography.onboardingMicro;
 
   Typography get typography => ThemeTypography(this);
 }
@@ -170,6 +201,22 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color imageryMuted = const Color(0xFFB8CABF);
   late Color imageryOverlay = const Color(0xEC091410);
   late Color imageryClear = const Color(0x00091410);
+  late Color onboardingObsidian = const Color(0xFF0A0F0D);
+  late Color onboardingVignetteTop = const Color(0xB80A0F0D);
+  late Color onboardingVignetteMid = const Color(0x660A0F0D);
+  late Color onboardingVignetteBottom = const Color(0xF20A0F0D);
+  late Color onboardingGlass = const Color(0x2BFFF5DF);
+  late Color onboardingGlassDark = const Color(0xA6101714);
+  late Color onboardingGlassBorder = const Color(0x45FFF5DF);
+  late Color onboardingAmber = const Color(0xFFF3B75E);
+  late Color onboardingAmberGlow = const Color(0x52F3B75E);
+  late Color onboardingMintGlow = const Color(0x4DC8F3B4);
+  late Color onboardingMintSoft = const Color(0x26C8F3B4);
+  late Color onboardingCardParchment = const Color(0xFFFAF3E6);
+  late Color onboardingCardChip = const Color(0xFFE9DFCE);
+  late Color onboardingInk = const Color(0xFF141B18);
+  late Color onboardingInkMuted = const Color(0xFF54635C);
+  late Color onboardingShadow = const Color(0x99050807);
 }
 
 abstract class Typography {
@@ -218,6 +265,21 @@ abstract class Typography {
   String get bodySmallFamily;
   bool get bodySmallIsCustom;
   TextStyle get bodySmall;
+  String get onboardingWordHeroFamily;
+  bool get onboardingWordHeroIsCustom;
+  TextStyle get onboardingWordHero;
+  String get onboardingWordMiniFamily;
+  bool get onboardingWordMiniIsCustom;
+  TextStyle get onboardingWordMini;
+  String get onboardingEyebrowFamily;
+  bool get onboardingEyebrowIsCustom;
+  TextStyle get onboardingEyebrow;
+  String get onboardingQuoteFamily;
+  bool get onboardingQuoteIsCustom;
+  TextStyle get onboardingQuote;
+  String get onboardingMicroFamily;
+  bool get onboardingMicroIsCustom;
+  TextStyle get onboardingMicro;
 }
 
 class ThemeTypography extends Typography {
@@ -345,6 +407,46 @@ class ThemeTypography extends Typography {
         fontWeight: FontWeight.normal,
         fontSize: 12.0,
       );
+  String get onboardingWordHeroFamily => 'Gendy';
+  bool get onboardingWordHeroIsCustom => true;
+  TextStyle get onboardingWordHero => TextStyle(
+        fontFamily: 'Gendy',
+        color: theme.imageryCream,
+        fontWeight: FontWeight.normal,
+        fontSize: 42.0,
+      );
+  String get onboardingWordMiniFamily => 'Gendy';
+  bool get onboardingWordMiniIsCustom => true;
+  TextStyle get onboardingWordMini => TextStyle(
+        fontFamily: 'Gendy',
+        color: theme.imageryCream,
+        fontWeight: FontWeight.normal,
+        fontSize: 28.0,
+      );
+  String get onboardingEyebrowFamily => 'BlauerNue';
+  bool get onboardingEyebrowIsCustom => true;
+  TextStyle get onboardingEyebrow => TextStyle(
+        fontFamily: 'BlauerNue',
+        color: theme.imageryMint,
+        fontWeight: FontWeight.w600,
+        fontSize: 11.0,
+      );
+  String get onboardingQuoteFamily => 'BlauerNue';
+  bool get onboardingQuoteIsCustom => true;
+  TextStyle get onboardingQuote => TextStyle(
+        fontFamily: 'BlauerNue',
+        color: theme.onboardingInk,
+        fontWeight: FontWeight.w500,
+        fontSize: 15.0,
+      );
+  String get onboardingMicroFamily => 'BlauerNue';
+  bool get onboardingMicroIsCustom => true;
+  TextStyle get onboardingMicro => TextStyle(
+        fontFamily: 'BlauerNue',
+        color: theme.imageryMuted,
+        fontWeight: FontWeight.w500,
+        fontSize: 11.0,
+      );
 }
 
 class FFDesignTokens {
@@ -377,23 +479,23 @@ class FFShadows {
   final FlutterFlowTheme theme;
   BoxShadow get sm => const BoxShadow(
       blurRadius: 3.0,
-      color: const Color(0x1A000000),
-      offset: const Offset(0.0, 1.0),
+      color: Color(0x1A000000),
+      offset: Offset(0.0, 1.0),
       spreadRadius: 0.0);
   BoxShadow get md => const BoxShadow(
       blurRadius: 6.0,
-      color: const Color(0x1A000000),
-      offset: const Offset(0.0, 3.0),
+      color: Color(0x1A000000),
+      offset: Offset(0.0, 3.0),
       spreadRadius: 0.0);
   BoxShadow get lg => const BoxShadow(
       blurRadius: 15.0,
-      color: const Color(0x1A000000),
-      offset: const Offset(0.0, 8.0),
+      color: Color(0x1A000000),
+      offset: Offset(0.0, 8.0),
       spreadRadius: 0.0);
   BoxShadow get xl => const BoxShadow(
       blurRadius: 25.0,
-      color: const Color(0x1A000000),
-      offset: const Offset(0.0, 16.0),
+      color: Color(0x1A000000),
+      offset: Offset(0.0, 16.0),
       spreadRadius: 0.0);
 }
 

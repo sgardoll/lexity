@@ -4,18 +4,12 @@ import '/components/blank/blank_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
-import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/index.dart';
-import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'liked_model.dart';
 export 'liked_model.dart';
 
@@ -81,6 +75,7 @@ class _LikedWidgetState extends State<LikedWidget> {
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(24.0, 24.0, 24.0, 0.0),
               child: SingleChildScrollView(
+                primary: false,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -266,63 +261,67 @@ class _LikedWidgetState extends State<LikedWidget> {
                                                     ),
                                                   ),
                                                 ),
-                                                Builder(
-                                                  builder: (context) =>
-                                                      FlutterFlowIconButton(
-                                                    buttonSize: 60.0,
-                                                    icon: Icon(
-                                                      Icons.share,
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .error,
-                                                      size: 24.0,
-                                                    ),
-                                                    onPressed: () async {
-                                                      logFirebaseEvent(
-                                                          'LIKED_PAGE_share_ICN_ON_TAP');
-                                                      logFirebaseEvent(
-                                                          'IconButton_backend_call');
-                                                      unawaited(
-                                                        () async {
-                                                          await listViewLexiconRecord
-                                                              .reference
-                                                              .update({
-                                                            ...mapToFirestore(
-                                                              {
-                                                                'sharedBy':
-                                                                    FieldValue
-                                                                        .arrayUnion([
-                                                                  currentUserReference
-                                                                ]),
-                                                              },
-                                                            ),
-                                                          });
-                                                        }(),
-                                                      );
-                                                      logFirebaseEvent(
-                                                          'IconButton_google_analytics_event');
-                                                      logFirebaseEvent(
-                                                        'shareLinkLikesScreen',
-                                                        parameters: {
-                                                          'docRef':
-                                                              listViewLexiconRecord
-                                                                  .reference,
-                                                        },
-                                                      );
-                                                      logFirebaseEvent(
-                                                          'IconButton_share');
-                                                      await Share.share(
-                                                        valueOrDefault<String>(
-                                                          'https://lexity.connectio.com.au/start?id=${listViewLexiconRecord.reference.id}',
-                                                          'https://lexity.connectio.com.au/start',
-                                                        ),
-                                                        sharePositionOrigin:
-                                                            getWidgetBoundingBox(
-                                                                context),
-                                                      );
-                                                    },
+                                                FlutterFlowIconButton(
+                                                  buttonSize: 60.0,
+                                                  icon: Icon(
+                                                    Icons.share,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .error,
+                                                    size: 24.0,
                                                   ),
+                                                  onPressed: () async {
+                                                    logFirebaseEvent(
+                                                        'LIKED_PAGE_share_ICN_ON_TAP');
+                                                    logFirebaseEvent(
+                                                        'IconButton_backend_call');
+                                                    unawaited(
+                                                      () async {
+                                                        await listViewLexiconRecord
+                                                            .reference
+                                                            .update({
+                                                          ...mapToFirestore(
+                                                            {
+                                                              'sharedBy':
+                                                                  FieldValue
+                                                                      .arrayUnion([
+                                                                currentUserReference
+                                                              ]),
+                                                            },
+                                                          ),
+                                                        });
+                                                      }(),
+                                                    );
+                                                    logFirebaseEvent(
+                                                        'IconButton_google_analytics_event');
+                                                    logFirebaseEvent(
+                                                      'shareLinkLikesScreen',
+                                                      parameters: {
+                                                        'docRef':
+                                                            listViewLexiconRecord
+                                                                .reference,
+                                                      },
+                                                    );
+                                                    logFirebaseEvent(
+                                                        'IconButton_custom_action');
+                                                    await actions.shareWordCard(
+                                                      context,
+                                                      listViewLexiconRecord
+                                                          .reference.id,
+                                                      listViewLexiconRecord
+                                                          .term,
+                                                      listViewLexiconRecord
+                                                          .partOfSpeech,
+                                                      listViewLexiconRecord
+                                                          .pronunciation,
+                                                      listViewLexiconRecord
+                                                          .definition,
+                                                      listViewLexiconRecord
+                                                          .imageUrl,
+                                                      listViewLexiconRecord
+                                                          .colours,
+                                                    );
+                                                  },
                                                 ),
                                                 FlutterFlowIconButton(
                                                   buttonSize: 60.0,

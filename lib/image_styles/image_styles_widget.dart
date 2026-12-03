@@ -6,18 +6,10 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:math';
-import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'image_styles_model.dart';
 export 'image_styles_model.dart';
 
@@ -216,7 +208,7 @@ class _ImageStylesWidgetState extends State<ImageStylesWidget>
                       ].divide(SizedBox(height: 6.0)),
                     ).animateOnPageLoad(
                         animationsMap['columnOnPageLoadAnimation']!),
-                    Container(
+                    SizedBox(
                       width: double.infinity,
                       height: 244.0,
                       child: Stack(
@@ -1640,9 +1632,6 @@ class _ImageStylesWidgetState extends State<ImageStylesWidget>
                                 logFirebaseEvent(
                                     'IMAGE_STYLES_PAGE_Button_ON_TAP');
                                 if (_model.customStyleFieldTextController
-                                            .text ==
-                                        null ||
-                                    _model.customStyleFieldTextController
                                             .text ==
                                         '') {
                                   logFirebaseEvent('Button_show_snack_bar');

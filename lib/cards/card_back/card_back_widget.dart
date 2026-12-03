@@ -4,20 +4,15 @@ import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
-import 'dart:math';
 import 'dart:ui';
-import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import '/custom_code/actions/index.dart' as actions;
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'card_back_model.dart';
 export 'card_back_model.dart';
 
@@ -62,11 +57,11 @@ class _CardBackWidgetState extends State<CardBackWidget>
 
       logFirebaseEvent('CardBack_update_component_state');
       _model.isLiked = valueOrDefault<bool>(
-        widget!.doc!.likedBy.contains(currentUserReference) ? true : false,
+        widget.doc!.likedBy.contains(currentUserReference) ? true : false,
         false,
       );
       safeSetState(() {});
-      if (widget!.doc!.hasUsageSpoken() && FFAppState().isSoundOn) {
+      if (widget.doc!.hasUsageSpoken() && FFAppState().isSoundOn) {
         logFirebaseEvent('CardBack_update_component_state');
         _model.soundPlaying = true;
         safeSetState(() {});
@@ -77,7 +72,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
         }
         _model.soundPlayer1!.setVolume(1.0);
         await _model.soundPlayer1!
-            .setUrl(widget!.doc!.usageSpoken)
+            .setUrl(widget.doc!.usageSpoken)
             .then((_) => _model.soundPlayer1!.play());
 
         logFirebaseEvent('CardBack_execute_custom_code');
@@ -238,14 +233,14 @@ class _CardBackWidgetState extends State<CardBackWidget>
                       height: MediaQuery.sizeOf(context).height * 1.0,
                       decoration: BoxDecoration(
                         color: colorFromCssString(
-                          widget!.doc!.colours.lightVibrant,
+                          widget.doc!.colours.lightVibrant,
                           defaultColor: FlutterFlowTheme.of(context).accent4,
                         ),
                         boxShadow: [
                           BoxShadow(
                             blurRadius: 8.0,
                             color: colorFromCssString(
-                              widget!.doc!.colours.darkVibrant,
+                              widget.doc!.colours.darkVibrant,
                               defaultColor: Color(0x31000000),
                             ),
                             offset: Offset(
@@ -311,7 +306,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                     24.0, 0.0, 24.0, 0.0),
                                             child: AutoSizeText(
                                               valueOrDefault<String>(
-                                                widget!.doc?.term,
+                                                widget.doc?.term,
                                                 '-',
                                               ),
                                               textAlign: TextAlign.center,
@@ -331,7 +326,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                 EdgeInsetsDirectional.fromSTEB(
                                                     24.0, 0.0, 24.0, 0.0),
                                             child: Text(
-                                              '${widget!.doc?.pronunciation}  |  ${widget!.doc?.language}',
+                                              '${widget.doc?.pronunciation}  |  ${widget.doc?.language}',
                                               textAlign: TextAlign.center,
                                               style:
                                                   FlutterFlowTheme.of(context)
@@ -355,7 +350,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                             24.0, 0.0, 24.0, 0.0),
                                         child: AutoSizeText(
                                           valueOrDefault<String>(
-                                            widget!.doc?.usage,
+                                            widget.doc?.usage,
                                             '-',
                                           ),
                                           textAlign: TextAlign.center,
@@ -365,7 +360,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                               .override(
                                                 fontFamily: 'BlauerNue',
                                                 color: colorFromCssString(
-                                                  widget!.doc!.colours.vibrant,
+                                                  widget.doc!.colours.vibrant,
                                                   defaultColor: Colors.black,
                                                 ),
                                                 fontSize: 50.0,
@@ -373,7 +368,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                 shadows: [
                                                   Shadow(
                                                     color: colorFromCssString(
-                                                      widget!.doc!.colours
+                                                      widget.doc!.colours
                                                           .lightVibrant,
                                                       defaultColor:
                                                           FlutterFlowTheme.of(
@@ -426,7 +421,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                 .primaryText,
                                                         unselectedLabelColor:
                                                             colorFromCssString(
-                                                          widget!.doc!.colours
+                                                          widget.doc!.colours
                                                               .lightMuted,
                                                           defaultColor:
                                                               Colors.black,
@@ -467,7 +462,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                 ),
                                                         indicatorColor:
                                                             colorFromCssString(
-                                                          widget!.doc!.colours
+                                                          widget.doc!.colours
                                                               .vibrant,
                                                           defaultColor:
                                                               FlutterFlowTheme.of(
@@ -517,10 +512,10 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                             child: Builder(
                                                               builder:
                                                                   (context) {
-                                                                final related = widget!
+                                                                final related = widget
                                                                         .doc
                                                                         ?.relatedWords
-                                                                        ?.toList() ??
+                                                                        .toList() ??
                                                                     [];
 
                                                                 return Wrap(
@@ -567,7 +562,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                             BoxDecoration(
                                                                           color:
                                                                               colorFromCssString(
-                                                                            widget!.doc!.colours.vibrant,
+                                                                            widget.doc!.colours.vibrant,
                                                                             defaultColor:
                                                                                 FlutterFlowTheme.of(context).info,
                                                                           ),
@@ -611,10 +606,10 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                             child: Builder(
                                                               builder:
                                                                   (context) {
-                                                                final syn = widget!
+                                                                final syn = widget
                                                                         .doc
                                                                         ?.synonyms
-                                                                        ?.toList() ??
+                                                                        .toList() ??
                                                                     [];
 
                                                                 return Wrap(
@@ -659,7 +654,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                             BoxDecoration(
                                                                           color:
                                                                               colorFromCssString(
-                                                                            widget!.doc!.colours.vibrant,
+                                                                            widget.doc!.colours.vibrant,
                                                                             defaultColor:
                                                                                 FlutterFlowTheme.of(context).info,
                                                                           ),
@@ -703,10 +698,10 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                             child: Builder(
                                                               builder:
                                                                   (context) {
-                                                                final ant = widget!
+                                                                final ant = widget
                                                                         .doc
                                                                         ?.antonyms
-                                                                        ?.toList() ??
+                                                                        .toList() ??
                                                                     [];
 
                                                                 return Wrap(
@@ -751,7 +746,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                             BoxDecoration(
                                                                           color:
                                                                               colorFromCssString(
-                                                                            widget!.doc!.colours.vibrant,
+                                                                            widget.doc!.colours.vibrant,
                                                                             defaultColor:
                                                                                 FlutterFlowTheme.of(context).info,
                                                                           ),
@@ -798,11 +793,10 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                     padding:
                                                                         EdgeInsets.all(
                                                                             12.0),
-                                                                    child: SelectionArea(
-                                                                        child: Text(
+                                                                    child: Text(
                                                                       valueOrDefault<
                                                                           String>(
-                                                                        widget!
+                                                                        widget
                                                                             .doc
                                                                             ?.etymology,
                                                                         '-',
@@ -825,7 +819,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                                             lineHeight:
                                                                                 0.0,
                                                                           ),
-                                                                    )),
+                                                                    ),
                                                                   ),
                                                                 ],
                                                               ),
@@ -869,7 +863,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                   child: Slider(
                                                     activeColor:
                                                         colorFromCssString(
-                                                      widget!.doc!.colours
+                                                      widget.doc!.colours
                                                           .darkVibrant,
                                                       defaultColor:
                                                           FlutterFlowTheme.of(
@@ -878,7 +872,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                     ),
                                                     inactiveColor:
                                                         colorFromCssString(
-                                                      widget!
+                                                      widget
                                                           .doc!.colours.vibrant,
                                                       defaultColor:
                                                           FlutterFlowTheme.of(
@@ -890,7 +884,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                     value: _model
                                                             .sliderValue ??=
                                                         valueOrDefault<double>(
-                                                      widget!.doc?.rarityScore,
+                                                      widget.doc?.rarityScore,
                                                       0.0,
                                                     ),
                                                     label: _model.sliderValue
@@ -912,8 +906,8 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                         0.0, 0.0, 24.0, 0.0),
                                                 child: AutoSizeText(
                                                   valueOrDefault<String>(
-                                                    widget!.doc?.rarityScore
-                                                        ?.toString(),
+                                                    widget.doc?.rarityScore
+                                                        .toString(),
                                                     '0',
                                                   ),
                                                   maxLines: 1,
@@ -924,7 +918,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                         fontFamily: 'Gendy',
                                                         color:
                                                             colorFromCssString(
-                                                          widget!.doc!.colours
+                                                          widget.doc!.colours
                                                               .vibrant,
                                                           defaultColor:
                                                               Colors.black,
@@ -962,7 +956,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                   height: 50.0,
                                   decoration: BoxDecoration(
                                     color: colorFromCssString(
-                                      widget!.doc!.colours.vibrant,
+                                      widget.doc!.colours.vibrant,
                                       defaultColor: FlutterFlowTheme.of(context)
                                           .secondaryText,
                                     ),
@@ -982,60 +976,58 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          Builder(
-                                            builder: (context) =>
-                                                FlutterFlowIconButton(
-                                              borderRadius: 20.0,
-                                              borderWidth: 1.0,
-                                              icon: Icon(
-                                                Icons.share,
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                size: 24.0,
-                                              ),
-                                              onPressed: () async {
-                                                logFirebaseEvent(
-                                                    'CARD_BACK_COMP_share_ICN_ON_TAP');
-                                                logFirebaseEvent(
-                                                    'IconButton_backend_call');
-                                                unawaited(
-                                                  () async {
-                                                    await widget!.doc!.reference
-                                                        .update({
-                                                      ...mapToFirestore(
-                                                        {
-                                                          'sharedBy': FieldValue
-                                                              .arrayUnion([
-                                                            currentUserReference
-                                                          ]),
-                                                        },
-                                                      ),
-                                                    });
-                                                  }(),
-                                                );
-                                                logFirebaseEvent(
-                                                    'IconButton_google_analytics_event');
-                                                logFirebaseEvent(
-                                                  'shareLink',
-                                                  parameters: {
-                                                    'docRef': widget!
-                                                        .doc?.reference.id,
-                                                  },
-                                                );
-                                                logFirebaseEvent(
-                                                    'IconButton_share');
-                                                await Share.share(
-                                                  valueOrDefault<String>(
-                                                    'https://lexity.connectio.com.au/start?id=${widget!.doc?.reference.id}',
-                                                    'https://lexity.connectio.com.au/start',
-                                                  ),
-                                                  sharePositionOrigin:
-                                                      getWidgetBoundingBox(
-                                                          context),
-                                                );
-                                              },
+                                          FlutterFlowIconButton(
+                                            borderRadius: 20.0,
+                                            borderWidth: 1.0,
+                                            icon: Icon(
+                                              Icons.share,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primaryText,
+                                              size: 24.0,
                                             ),
+                                            onPressed: () async {
+                                              logFirebaseEvent(
+                                                  'CARD_BACK_COMP_share_ICN_ON_TAP');
+                                              logFirebaseEvent(
+                                                  'IconButton_backend_call');
+                                              unawaited(
+                                                () async {
+                                                  await widget.doc!.reference
+                                                      .update({
+                                                    ...mapToFirestore(
+                                                      {
+                                                        'sharedBy': FieldValue
+                                                            .arrayUnion([
+                                                          currentUserReference
+                                                        ]),
+                                                      },
+                                                    ),
+                                                  });
+                                                }(),
+                                              );
+                                              logFirebaseEvent(
+                                                  'IconButton_google_analytics_event');
+                                              logFirebaseEvent(
+                                                'shareLink',
+                                                parameters: {
+                                                  'docRef':
+                                                      widget.doc?.reference.id,
+                                                },
+                                              );
+                                              logFirebaseEvent(
+                                                  'IconButton_custom_action');
+                                              await actions.shareWordCard(
+                                                context,
+                                                widget.doc?.reference.id,
+                                                widget.doc?.term,
+                                                widget.doc?.partOfSpeech,
+                                                widget.doc?.pronunciation,
+                                                widget.doc?.definition,
+                                                widget.doc?.imageUrl,
+                                                widget.doc?.colours,
+                                              );
+                                            },
                                           ),
                                         ],
                                       ),
@@ -1073,7 +1065,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                       'Like_backend_call');
                                                   unawaited(
                                                     () async {
-                                                      await widget!
+                                                      await widget
                                                           .doc!.reference
                                                           .update({
                                                         ...mapToFirestore(
@@ -1140,7 +1132,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                       'Remove_backend_call');
                                                   unawaited(
                                                     () async {
-                                                      await widget!
+                                                      await widget
                                                           .doc!.reference
                                                           .update({
                                                         ...mapToFirestore(
@@ -1218,7 +1210,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                                                   _model.soundPlayer2!
                                                       .setVolume(1.0);
                                                   await _model.soundPlayer2!
-                                                      .setUrl(widget!
+                                                      .setUrl(widget
                                                           .doc!.usageSpoken)
                                                       .then((_) => _model
                                                           .soundPlayer2!
@@ -1299,7 +1291,7 @@ class _CardBackWidgetState extends State<CardBackWidget>
                   child: Container(
                     decoration: BoxDecoration(
                       color: colorFromCssString(
-                        widget!.doc!.colours.vibrant,
+                        widget.doc!.colours.vibrant,
                         defaultColor:
                             FlutterFlowTheme.of(context).secondaryText,
                       ),
